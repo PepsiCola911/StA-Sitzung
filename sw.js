@@ -1,5 +1,5 @@
 /* Legt die App vollständig auf dem Gerät ab. Es werden keine Daten übertragen. */
-const C = 'sitzungstool-15', FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+const C = 'sitzungstool-16', FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 /* Einstellung „Automatische Updates“: Ist sie aus, bricht die Installation einer neuen Version ab und die alte läuft weiter.
    Die erste Installation gelingt immer. Diese Prüfung muss in jeder künftigen Version stehen. */
 const erlaubt = async () => { if (!self.registration.active) return; const r = await (await caches.open('st-einstellungen')).match('./auto-update'); if (r && await r.text() === 'aus') throw new Error('Automatische Updates sind ausgeschaltet'); };
